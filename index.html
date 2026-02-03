@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#e8f5e9;
+  text-align:center;
+  padding-top:100px;
+  overflow:hidden;
+}
+
+/* PAGE 1 */
+#page1 h1{ color:#2e7d32; }
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+#yes{ background:#43a047; color:white; }
+#no{ background:#a5d6a7; position:absolute; }
+
+/* PAGE 2 */
+#page2{ display:none; }
+
+#ewww{
+  font-size:40px;
+  color:#2e7d32;
+  margin-bottom:20px;
+}
+
+#secret{
+  font-size:18px;
+  color:#1b5e20;
+  width:85%;
+  margin:auto;
+  line-height:1.7;
+}
+
+/* HEART FALL */
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:24px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{ transform:translateY(110vh); opacity:0; }
+}
+
+/* CRACKERS */
+.spark{
+  position:fixed;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+  from{ transform:scale(1); opacity:1; }
+  to{ transform:scale(4); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <h1>❤️ MOHAN, will you be my Valentine? ❤️</h1>
+  <button id="yes" onclick="startLove()">Yes 💚</button>
+  <button id="no" onmouseover="moveNo()">No 😢</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+  <div id="ewww">Ewww 😝</div>
+
+  <div id="secret">
+    💌<br><br>
+    This Valentine’s Day, I don’t want grand things,<br>
+    I just want you—the way you stay.<br><br>
+
+    In a world that pulls us in different ways,<br>
+    You are still my safest place.<br><br>
+
+    I love you in ways I don’t always say,<br>
+    In the pauses, the fears, the quiet need.<br>
+    When I reach for you, it’s not weakness—<br>
+    It’s my heart asking to be seen.<br><br>
+
+    If I ever held on too tightly,<br>
+    It was only because losing you scared me so.<br>
+    You are not just someone I love,<br>
+    You are where my feelings go.<br><br>
+
+    So today, and every day after too,<br>
+    Through chaos, distance, and time,<br>
+    Love me the way you always do—<br>
+    A love that stays, even when mine struggles to show.<br><br>
+
+    Happy Valentine’s Day.<br>
+    My heart is, and will always be, yours. ❤️<br><br>
+    💌
+  </div>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+
+function moveNo(){
+  noBtn.style.left=Math.random()*80+"vw";
+  noBtn.style.top=Math.random()*80+"vh";
+}
+
+function startLove(){
+  document.getElementById("page1").style.display="none";
+  document.getElementById("page2").style.display="block";
+  startHearts();
+  startCrackers();
+}
+
+/* HEART FALL */
+function startHearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+
+/* CRACKERS */
+function startCrackers(){
+  setInterval(()=>{
+    for(let i=0;i<10;i++){
+      const s=document.createElement("div");
+      s.className="spark";
+      s.style.left=Math.random()*100+"vw";
+      s.style.top=Math.random()*100+"vh";
+      s.style.background=["#ff1744","#ffea00","#00e676","#2979ff"][Math.floor(Math.random()*4)];
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),1000);
+    }
+  },1200);
+}
+</script>
+
+</body>
+</html>
